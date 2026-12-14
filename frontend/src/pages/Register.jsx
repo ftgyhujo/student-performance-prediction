@@ -24,21 +24,12 @@ export default function Register() {
           <div className="glass rounded-[2rem] shadow-depth p-8">
             <GraduationCap className="text-indigo-600 mb-2" size={36} />
             <h1 className="text-2xl font-black text-navy-900">Create account</h1>
-            <p className="text-sm text-slate-500 mb-6">Teacher and student self-registration. Students: enter your USN to link your record.</p>
+            <p className="text-sm text-slate-500 mb-6">Student registration only. Use your USN and the campus email on record. Teacher accounts are created by the admin.</p>
             <form onSubmit={submit} className="space-y-4">
               <Field label="Full name"><input required className="input" value={form.name} onChange={set('name')} /></Field>
               <Field label="Email"><input required type="email" className="input" value={form.email} onChange={set('email')} /></Field>
-              <Field label="Password (min 6)"><input required type="password" className="input" value={form.password} onChange={set('password')} /></Field>
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Role">
-                  <select className="input" value={form.role} onChange={set('role')}>
-                    <option value="student">Student</option><option value="teacher">Teacher</option>
-                  </select>
-                </Field>
-                {form.role === 'student' && (
-                  <Field label="USN"><input className="input" value={form.usn} onChange={set('usn')} placeholder="1SS22IS001" /></Field>
-                )}
-              </div>
+              <Field label="Password (min 8)"><input required type="password" className="input" value={form.password} onChange={set('password')} /></Field>
+              <Field label="USN"><input required className="input" value={form.usn} onChange={set('usn')} placeholder="24IS041" /></Field>
               <button disabled={busy} className="btn-3d w-full !py-3">{busy ? 'Creating…' : 'Create Account'}</button>
             </form>
             <p className="text-sm text-slate-500 mt-5 text-center">

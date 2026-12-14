@@ -37,6 +37,15 @@ def create_app():
         return jsonify(status="ok", service="Student Performance & Dropout Prediction API",
                        database="mysql" if app.config["SQLALCHEMY_DATABASE_URI"].startswith("mysql") else "sqlite-demo-fallback")
 
+    app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB upload cap
+
+    @app.after_request
+    def security_headers(resp):
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        return resp
+
     @app.errorhandler(404)
     def not_found(e): return jsonify(error="Not found"), 404
 

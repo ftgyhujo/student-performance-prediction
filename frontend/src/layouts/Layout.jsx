@@ -17,7 +17,7 @@ const NAV = [
   ['/prediction', 'Dropout Prediction', BrainCircuit, ['admin', 'teacher', 'student']],
   ['/analytics', 'Performance Analytics', BarChart3, ['admin', 'teacher', 'student']],
   ['/recommendations', 'Recommendations', Lightbulb, ['admin', 'teacher', 'student']],
-  ['/reports', 'Reports', FileBarChart, ['admin', 'teacher', 'student']],
+  ['/reports', 'Reports', FileBarChart, ['admin', 'teacher']],
   ['/dataset', 'Dataset Management', Database, ['admin', 'teacher']],
   ['/users', 'User Management', ShieldCheck, ['admin']],
   ['/settings', 'Settings', Settings, ['admin', 'teacher', 'student']],

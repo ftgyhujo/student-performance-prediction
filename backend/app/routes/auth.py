@@ -1,17 +1,32 @@
+import time
+from collections import defaultdict
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import create_access_token, jwt_required
 from ..models import db, User, Student
 from ..utils.helpers import current_user, roles_required, log_activity
 
 bp = Blueprint("auth", __name__, url_prefix="/api/auth")
+_login_attempts = defaultdict(list)  # simple in-memory brute-force guard
+
+
+def _rate_limited(key):
+    now = time.time()
+    _login_attempts[key] = [x for x in _login_attempts[key] if now - x < 900]
+    return len(_login_attempts[key]) >= 10
 
 
 @bp.post("/login")
 def login():
     d = request.get_json(silent=True) or {}
-    user = User.query.filter_by(email=(d.get("email") or "").strip().lower()).first()
+    email = (d.get("email") or "").strip().lower()
+    key = f"{request.remote_addr}:{email}"
+    if _rate_limited(key):
+        return jsonify(error="Too many failed login attempts. Try again in 15 minutes."), 429
+    user = User.query.filter_by(email=email).first()
     if not user or not user.check_password(d.get("password") or ""):
+        _login_attempts[key].append(time.time())
         return jsonify(error="Invalid email or password"), 401
+    _login_attempts.pop(key, None)
     if not user.is_active:
         return jsonify(error="Account is deactivated"), 403
     log_activity(user.id, "Login", f"{user.role} signed in")
@@ -24,19 +39,20 @@ def login():
 def register():
     d = request.get_json(silent=True) or {}
     name, email, pw = (d.get("name") or "").strip(), (d.get("email") or "").strip().lower(), d.get("password") or ""
-    role = d.get("role", "student")
-    if not name or "@" not in email or len(pw) < 6:
-        return jsonify(error="Name, valid email and password (min 6 chars) required"), 400
-    if role not in ("teacher", "student"):
-        return jsonify(error="Self-registration is allowed for teacher/student only; admin creates admins"), 403
+    role = "student"  # public self-registration: students only; admin creates teacher/admin accounts
+    if not name or "@" not in email or len(pw) < 8:
+        return jsonify(error="Name, valid email and password (min 8 chars) required"), 400
     if User.query.filter_by(email=email).first():
         return jsonify(error="Email already registered"), 409
-    student_id = None
-    if role == "student" and d.get("usn"):
-        s = Student.query.filter_by(usn=d["usn"].strip()).first()
-        if not s:
-            return jsonify(error="USN not found. Ask admin to create your student record first."), 404
-        student_id = s.id
+    usn = (d.get("usn") or "").strip()
+    s = Student.query.filter_by(usn=usn).first() if usn else None
+    if not s:
+        return jsonify(error="USN not found. Ask admin to create your student record first."), 404
+    if (s.email or "").lower() != email:
+        return jsonify(error="Email does not match the campus email on record for this USN."), 403
+    if User.query.filter_by(student_id=s.id).first():
+        return jsonify(error="An account already exists for this USN. Sign in or ask admin."), 409
+    student_id = s.id
     u = User(name=name, email=email, role=role, student_id=student_id)
     u.set_password(pw)
     db.session.add(u); db.session.flush()
@@ -70,8 +86,8 @@ def update_profile():
     if d.get("new_password"):
         if not u.check_password(d.get("current_password") or ""):
             return jsonify(error="Current password is incorrect"), 400
-        if len(d["new_password"]) < 6:
-            return jsonify(error="New password must be at least 6 characters"), 400
+        if len(d["new_password"]) < 8:
+            return jsonify(error="New password must be at least 8 characters"), 400
         u.set_password(d["new_password"])
     db.session.commit()
     return jsonify(u.to_dict())
@@ -98,8 +114,8 @@ def create_user():
     d = request.get_json(silent=True) or {}
     if User.query.filter_by(email=(d.get("email") or "").lower()).first():
         return jsonify(error="Email already exists"), 409
-    if d.get("role") not in ("admin", "teacher", "student") or len(d.get("password") or "") < 6:
-        return jsonify(error="Valid role and password (min 6) required"), 400
+    if d.get("role") not in ("admin", "teacher", "student") or len(d.get("password") or "") < 8:
+        return jsonify(error="Valid role and password (min 8) required"), 400
     u = User(name=d["name"], email=d["email"].strip().lower(), role=d["role"],
              student_id=d.get("student_id") or None)
     u.set_password(d["password"])

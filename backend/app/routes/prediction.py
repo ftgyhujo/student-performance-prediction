@@ -57,6 +57,12 @@ def _resolve(request_data):
     if student and not can_access_student(u, student.id):
         return None, None, (jsonify(error="Forbidden"), 403)
     if student:
+        has_marks = Marks.query.filter_by(student_id=student.id).first() is not None
+        manual = all(request_data.get(k) not in (None, "") for k in
+                     ("internal_marks", "assignment_marks", "previous_semester_score"))
+        if not has_marks and not manual:
+            return None, None, (jsonify(error="No marks recorded for this student yet. "
+                "Add academic marks first — prediction without marks would be misleading."), 422)
         f = features_from_student(student.id, request_data)
     else:
         f = {k: request_data.get(k) for k in FEATURES}
@@ -177,7 +183,7 @@ def metrics():
 
 
 @ml_bp.post("/train")
-@roles_required("admin", "teacher")
+@roles_required("admin")
 def train():
     """Train from uploaded CSV (multipart 'file') or regenerate synthetic demo data."""
     file = request.files.get("file")

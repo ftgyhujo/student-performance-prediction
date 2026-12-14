@@ -20,9 +20,9 @@ A complete, working final-year project: **React (Vite) + Tailwind + Three.js 3D 
 ## Demo Accounts (seeded automatically)
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@ssit.edu.in` | `Admin@123` |
-| Teacher | `teacher@ssit.edu.in` | `Teacher@123` |
-| Student | `student@ssit.edu.in` | `Student@123` |
+| Admin | `admin@ssit.edu.in` | set via `ADMIN_PASSWORD` env |
+| Teacher | `teacher@ssit.edu.in` | set via `TEACHER_PASSWORD` env |
+| Student | `student@ssit.edu.in` | set via `STUDENT_PASSWORD` env |
 
 Change these before any real deployment. First run seeds the real student record (24IS041) and SSIT ISE Sem-5 subjects with
 attendance, marks, semester results, predictions and recommendations.

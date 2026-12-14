@@ -41,7 +41,7 @@ export default function App() {
         <Route path="/prediction" element={<Prediction />} />
         <Route path="/analytics" element={<Analytics />} />
         <Route path="/recommendations" element={<Recommendations />} />
-        <Route path="/reports" element={<Reports />} />
+        <Route path="/reports" element={<Protected roles={['admin', 'teacher']}><Reports /></Protected>} />
         <Route path="/dataset" element={<Protected roles={['admin', 'teacher']}><Dataset /></Protected>} />
         <Route path="/users" element={<Protected roles={['admin']}><Users /></Protected>} />
         <Route path="/settings" element={<Settings />} />

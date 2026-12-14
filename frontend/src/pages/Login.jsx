@@ -7,16 +7,11 @@ import { Tilt, useToast } from '../components/ui'
 import { useAuth } from '../hooks/useAuth'
 import { errMsg } from '../services/api'
 
-const DEMO = [
-  ['Admin', 'admin@ssit.edu.in', 'Admin@123'],
-  ['Teacher', 'teacher@ssit.edu.in', 'Teacher@123'],
-  ['Student', 'student@ssit.edu.in', 'Student@123'],
-]
 
 export default function Login() {
   const { login } = useAuth(); const navigate = useNavigate(); const toast = useToast()
-  const [email, setEmail] = useState('admin@ssit.edu.in')
-  const [password, setPassword] = useState('Admin@123')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [show, setShow] = useState(false); const [busy, setBusy] = useState(false)
 
   const submit = async e => {
@@ -93,20 +88,8 @@ export default function Login() {
                     {busy ? 'Signing in…' : 'Sign In'}
                   </button>
                 </form>
-                <div className="mt-6">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400 mb-2">Demo accounts — tap to fill</p>
-                  <div className="grid grid-cols-3 gap-2">
-                    {DEMO.map(([role, e, p]) => (
-                      <button key={role} onClick={() => { setEmail(e); setPassword(p) }}
-                        className="rounded-xl border border-slate-200 bg-white py-2 text-sm font-bold text-navy-900
-                                   shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300">
-                        {role}
-                      </button>
-                    ))}
-                  </div>
-                </div>
                 <p className="text-sm text-slate-500 mt-6 text-center">
-                  New teacher / student? <Link to="/register" className="font-bold text-indigo-600">Create account</Link>
+                  New student? <Link to="/register" className="font-bold text-indigo-600">Create account</Link>
                 </p>
               </div>
             </Tilt>

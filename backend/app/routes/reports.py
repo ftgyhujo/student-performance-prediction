@@ -121,17 +121,17 @@ def student_report(sid):
 
 
 @bp.get("/dropout")
-@roles_required("admin", "teacher", "student")
+@roles_required("admin", "teacher")
 def dropout_report(): return _respond(_student_rows(), "dropout_risk_report")
 
 
 @bp.get("/performance")
-@roles_required("admin", "teacher", "student")
+@roles_required("admin", "teacher")
 def performance_report(): return _respond(_student_rows(), "performance_report")
 
 
 @bp.get("/attendance")
-@roles_required("admin", "teacher", "student")
+@roles_required("admin", "teacher")
 def attendance_report(): return _respond(_student_rows(), "attendance_report")
 
 
