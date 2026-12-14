@@ -12,6 +12,11 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
     app.config["SQLALCHEMY_DATABASE_URI"] = Config.database_uri()
+    # TiDB Cloud (free MySQL) requires TLS. Set DB_SSL=1 or use a tidbcloud host.
+    if os.getenv("DB_SSL", "0") == "1" or "tidbcloud" in app.config["SQLALCHEMY_DATABASE_URI"]:
+        opts = dict(app.config.get("SQLALCHEMY_ENGINE_OPTIONS") or {})
+        opts["connect_args"] = {"ssl": {"check_hostname": False}}
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = opts
     origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
     CORS(app, resources={r"/api/*": {"origins": origins}})
     JWTManager(app)
