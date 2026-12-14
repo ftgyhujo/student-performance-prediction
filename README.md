@@ -22,7 +22,7 @@ A complete, working final-year project: **React (Vite) + Tailwind + Three.js 3D 
 | Teacher | `teacher@college.edu` | `Teacher@123` |
 | Student | `student@college.edu` | `Student@123` |
 
-Change these before any real deployment. First run seeds 60 demo students with
+Change these before any real deployment. First run seeds the real student record (24IS041) and SSIT ISE Sem-5 subjects with
 attendance, marks, semester results, predictions and recommendations.
 
 ## Quick Start (demo, no MySQL needed yet)

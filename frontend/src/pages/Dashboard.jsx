@@ -13,6 +13,16 @@ import Scene3D from '../components/Scene3D'
 import { Tilt, Spinner, RiskBadge, useToast } from '../components/ui'
 import { useAuth } from '../hooks/useAuth'
 
+// Real timetable: SSIT Dept. of ISE, Sem 5 Section A, Room 209 (Sir M.V. Block), 2026-27
+const TIMETABLE = [
+  ['MON', 'OE', 'ES & IoT', 'PE1', 'CN', 'CN Lab A1 / ES&IoT Lab A2'],
+  ['TUE', 'OE', 'IE', 'ES & IoT', 'PE1', 'MLT Lab A3 (2:15–5:15)'],
+  ['WED', 'OE', 'MLT', 'IE', 'CN', 'MLT Lab A1 (2:15–5:15)'],
+  ['THU', 'MLT', 'CN', 'MLT', 'ES & IoT', 'Counselling (2:15)'],
+  ['FRI', 'PE1', 'CN Lab A3 / ES&IoT Lab A1', '', 'MLT Lab A2', ''],
+  ['SAT', 'PE1', 'MLT', 'ES & IoT', 'CN', ''],
+]
+
 const COLORS = { Low: '#10b981', Medium: '#f59e0b', High: '#e11d48' }
 
 function Stat({ icon: Icon, label, value, suffix, gradient, delay }) {
@@ -182,6 +192,24 @@ export default function Dashboard() {
                   <span className="block text-xs text-slate-400">{new Date(a.created_at).toLocaleString()}</span></li>))}
               </ul>}
         </div>
+      </div>
+
+      <div className="card overflow-x-auto">
+        <h3 className="font-extrabold text-navy-900 mb-1">Class Timetable — ISE Sem 5, Section A</h3>
+        <p className="text-xs text-slate-500 mb-3">Room 209 (Sir M.V. Block) · Odd Semester 2026-27 · Friday MLT in Room 111</p>
+        <table className="w-full text-sm min-w-[640px]">
+          <thead><tr className="text-left text-slate-500">
+            <th className="py-2 pr-3">Day</th><th className="py-2 pr-3">9:00–10:00</th>
+            <th className="py-2 pr-3">10:00–11:00</th><th className="py-2 pr-3">11:15–12:15</th>
+            <th className="py-2 pr-3">12:15–1:15</th><th className="py-2">Afternoon (2:15–5:15)</th>
+          </tr></thead>
+          <tbody>{TIMETABLE.map(r => (
+            <tr key={r[0]} className="border-t border-slate-100">
+              <td className="py-2 pr-3 font-extrabold text-navy-900">{r[0]}</td>
+              {r.slice(1).map((c, i) => <td key={i} className="py-2 pr-3">{c || '—'}</td>)}
+            </tr>))}
+          </tbody>
+        </table>
       </div>
     </div>
   )
