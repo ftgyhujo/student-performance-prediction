@@ -11,8 +11,8 @@ jobs:
       - name: Unzip project to repo root
         run: |
           unzip -o student-performance-prediction.zip
-          cp -a student-performance-prediction/. .
-          rm -rf student-performance-prediction student-performance-prediction.zip
+          if [ -d student-performance-prediction ]; then cp -a student-performance-prediction/. .; rm -rf student-performance-prediction; fi
+          rm -f student-performance-prediction.zip
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
