@@ -35,7 +35,7 @@ export default function Login() {
               <div className="float-3d w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-600 to-violet-600 flex items-center justify-center shadow-depth">
                 <GraduationCap size={27} />
               </div>
-              <div><p className="font-black text-xl leading-tight">EduPredict <span className="text-cyan-300">3D</span></p><p className="text-xs font-bold text-blue-200/90">Sri Siddhartha Institute of Technology, Tumakuru</p></div>
+              <div><p className="font-black text-base leading-tight">EduPredict <span className="text-cyan-300">3D</span></p><p className="text-xs font-bold text-blue-200/90">Sri Siddhartha Institute of Technology, Tumakuru</p></div>
             </div>
             <h1 className="text-5xl font-black leading-[1.05] tracking-tight">
               See every student.<br />
@@ -66,7 +66,7 @@ export default function Login() {
               <div className="glass rounded-[2rem] shadow-depth p-7 md:p-9 text-slate-800">
                 <div className="lg:hidden text-center mb-4">
                   <GraduationCap className="mx-auto text-indigo-600" size={38} />
-                  <p className="font-black text-navy-900">EduPredict 3D</p><p className="text-xs font-bold text-slate-500">Sri Siddhartha Institute of Technology, Tumakuru</p>
+                  <p className="font-black text-sm text-navy-900">EduPredict 3D</p><p className="text-xs font-bold text-slate-500">Sri Siddhartha Institute of Technology, Tumakuru</p>
                 </div>
                 <h2 className="text-2xl font-black text-navy-900">Welcome back</h2>
                 <p className="text-sm text-slate-500 mb-6">Sign in with your @ssit.edu.in account — admin, teacher or student.</p>
