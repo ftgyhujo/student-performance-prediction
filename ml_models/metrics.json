@@ -1,0 +1,112 @@
+{
+  "best_classifier": "Random Forest Classifier",
+  "metrics": [
+    {
+      "model_name": "Random Forest Classifier",
+      "model_type": "classification",
+      "accuracy": 0.8967,
+      "precision": 0.8982,
+      "recall": 0.8967,
+      "f1_score": 0.8972,
+      "confusion_matrix": [
+        [
+          122,
+          12,
+          0
+        ],
+        [
+          7,
+          79,
+          7
+        ],
+        [
+          0,
+          5,
+          68
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "dataset_rows": 1500,
+      "is_synthetic": true
+    },
+    {
+      "model_name": "Logistic Regression",
+      "model_type": "classification",
+      "accuracy": 0.89,
+      "precision": 0.8906,
+      "recall": 0.89,
+      "f1_score": 0.8901,
+      "confusion_matrix": [
+        [
+          121,
+          13,
+          0
+        ],
+        [
+          9,
+          77,
+          7
+        ],
+        [
+          0,
+          4,
+          69
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "dataset_rows": 1500,
+      "is_synthetic": true
+    },
+    {
+      "model_name": "Decision Tree Classifier",
+      "model_type": "classification",
+      "accuracy": 0.8267,
+      "precision": 0.8361,
+      "recall": 0.8267,
+      "f1_score": 0.8292,
+      "confusion_matrix": [
+        [
+          111,
+          23,
+          0
+        ],
+        [
+          8,
+          72,
+          13
+        ],
+        [
+          0,
+          8,
+          65
+        ]
+      ],
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "dataset_rows": 1500,
+      "is_synthetic": true
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "model_type": "regression",
+      "mae": 3.3569,
+      "rmse": 4.2833,
+      "r2": 0.9427,
+      "dataset_rows": 1500,
+      "is_synthetic": true
+    }
+  ],
+  "is_synthetic": true,
+  "note": "Synthetic development data \u2014 not real student outcomes."
+}

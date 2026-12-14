@@ -1,0 +1,23 @@
+# Render Blueprint — backend API (https://render.com)
+# New > Blueprint > connect this repo. Then fill the env vars in the dashboard.
+services:
+  - type: web
+    name: student-prediction-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --chdir backend run:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DATABASE_URL          # from Aiven/Railway MySQL, e.g. mysql://user:pass@host:port/student_prediction_db
+        sync: false
+      - key: JWT_SECRET_KEY        # long random string, 32+ chars
+        generateValue: true
+      - key: CORS_ORIGINS          # your Vercel URL, e.g. https://your-app.vercel.app
+        sync: false
+      - key: ADMIN_PASSWORD        # change from the demo default before first deploy
+        sync: false
+      - key: SEED_DEMO
+        value: "1"
