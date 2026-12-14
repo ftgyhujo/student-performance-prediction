@@ -71,7 +71,7 @@ export default function Dashboard() {
         className="glass-dark rounded-[2rem] shadow-depth overflow-hidden relative">
         <div className="grid md:grid-cols-2 items-center">
           <div className="p-6 md:p-9 relative z-10">
-            <p className="badge bg-cyan-400/20 text-cyan-200 mb-3">Machine Learning · Early Warning</p>
+            <p className="badge bg-cyan-400/20 text-cyan-200 mb-3">Sri Siddhartha Institute of Technology · ISE</p>
             <h1 className="text-3xl md:text-4xl font-black text-white leading-tight">
               Welcome, {user?.name?.split(' ')[0]} 👋
             </h1>

@@ -40,7 +40,7 @@ export default function Layout() {
         {!collapsed && (
           <div className="min-w-0">
             <p className="font-black text-white leading-tight">EduPredict <span className="text-cyan-300">3D</span></p>
-            <p className="text-[11px] text-blue-200/80 leading-tight">Performance & Dropout Prediction</p>
+            <p className="text-[11px] text-blue-200/80 leading-tight">Sri Siddhartha Institute of Technology</p>
           </div>
         )}
       </div>

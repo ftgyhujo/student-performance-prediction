@@ -46,9 +46,9 @@ REAL_STUDENT = {
 def seed_if_empty(app):
     if User.query.first():
         return
-    admin = User(name="System Admin", email="admin@college.edu", role="admin")
+    admin = User(name="System Admin", email="admin@ssit.edu.in", role="admin")
     admin.set_password(os.getenv("ADMIN_PASSWORD", "Admin@123"))
-    teacher = User(name="Faculty", email="teacher@college.edu", role="teacher")
+    teacher = User(name="Faculty", email="teacher@ssit.edu.in", role="teacher")
     teacher.set_password(os.getenv("TEACHER_PASSWORD", "Teacher@123"))
     db.session.add_all([admin, teacher])
 
@@ -59,7 +59,7 @@ def seed_if_empty(app):
     db.session.flush()
 
     s = Student(usn=REAL_STUDENT["usn"], full_name=REAL_STUDENT["full_name"],
-                email="student@college.edu",
+                email="student@ssit.edu.in",
                 department=REAL_STUDENT["department"],
                 semester=REAL_STUDENT["semester"],
                 academic_year=REAL_STUDENT["academic_year"],
@@ -67,7 +67,7 @@ def seed_if_empty(app):
     db.session.add(s)
     db.session.flush()
 
-    stu_user = User(name=s.full_name, email="student@college.edu",
+    stu_user = User(name=s.full_name, email="student@ssit.edu.in",
                     role="student", student_id=s.id)
     stu_user.set_password(os.getenv("STUDENT_PASSWORD", "Student@123"))
     db.session.add(stu_user)

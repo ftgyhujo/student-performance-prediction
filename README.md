@@ -1,3 +1,5 @@
+# Sri Siddhartha Institute of Technology (SSIT), Tumakuru
+
 # Student Performance and Dropout Prediction System Using Machine Learning
 
 A complete, working final-year project: **React (Vite) + Tailwind + Three.js 3D UI**,
@@ -18,9 +20,9 @@ A complete, working final-year project: **React (Vite) + Tailwind + Three.js 3D 
 ## Demo Accounts (seeded automatically)
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@college.edu` | `Admin@123` |
-| Teacher | `teacher@college.edu` | `Teacher@123` |
-| Student | `student@college.edu` | `Student@123` |
+| Admin | `admin@ssit.edu.in` | `Admin@123` |
+| Teacher | `teacher@ssit.edu.in` | `Teacher@123` |
+| Student | `student@ssit.edu.in` | `Student@123` |
 
 Change these before any real deployment. First run seeds the real student record (24IS041) and SSIT ISE Sem-5 subjects with
 attendance, marks, semester results, predictions and recommendations.
