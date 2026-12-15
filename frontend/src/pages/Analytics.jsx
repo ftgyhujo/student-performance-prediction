@@ -15,6 +15,21 @@ const Card = ({ title, children, className = '' }) => (
 )
 
 
+
+// Macro-averaged specificity (true negative rate) computed from the confusion matrix
+function specificity(cm) {
+  if (!cm || !cm.length) return '—'
+  const total = cm.flat().reduce((a, b) => a + b, 0)
+  const specs = cm.map((row, i) => {
+    const tp = row[i]
+    const fn = row.reduce((a, b) => a + b, 0) - tp
+    const fp = cm.reduce((a, r) => a + r[i], 0) - tp
+    const tn = total - tp - fn - fp
+    return tn / (tn + fp)
+  })
+  return (specs.reduce((a, b) => a + b, 0) / specs.length).toFixed(4)
+}
+
 const SCALABILITY = {
   'Random Forest Classifier': ['High', 'bg-emerald-100 text-emerald-700', 'Parallel trees; scales well to large student datasets'],
   'Logistic Regression': ['Very High', 'bg-teal-100 text-teal-700', 'Linear model; fastest training & prediction at scale'],
@@ -91,12 +106,12 @@ export default function Analytics() {
             <span className="text-xs font-semibold text-slate-500"> — 80/20 stratified split
               {metrics.is_synthetic && ' · labelled synthetic demo dataset (not real outcomes)'}</span></h3>
           <table className="data min-w-[760px]">
-            <thead><tr><th>Model</th><th>Type</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Scalability</th></tr></thead>
+            <thead><tr><th>Model</th><th>Type</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>Specificity</th><th>F1</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Scalability</th></tr></thead>
             <tbody>{metrics.metrics.map(m => (
               <tr key={m.model_name} className={m.model_name === metrics.best_classifier ? 'bg-indigo-50/70 font-semibold' : ''}>
                 <td>{m.model_name}{m.model_name === metrics.best_classifier && <span className="badge bg-indigo-100 text-indigo-700 ml-2">In use</span>}</td>
                 <td className="capitalize">{m.model_type}</td>
-                <td>{m.accuracy ?? '—'}</td><td>{m.precision ?? '—'}</td><td>{m.recall ?? '—'}</td>
+                <td>{m.accuracy ?? '—'}</td><td>{m.precision ?? '—'}</td><td>{m.recall ?? '—'}</td><td>{specificity(m.confusion_matrix)}</td>
                 <td>{m.f1_score ?? '—'}</td><td>{m.mae ?? '—'}</td><td>{m.rmse ?? '—'}</td><td>{m.r2 ?? '—'}</td><td><Scalability model={m.model_name} /></td>
               </tr>))}</tbody>
           </table>
