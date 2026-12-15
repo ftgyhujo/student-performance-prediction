@@ -13,6 +13,7 @@ No invented students are seeded. Admin/teacher/student login accounts are
 system accounts; the student login is linked to the real student record.
 """
 import os
+import secrets
 from datetime import date
 from ..models import (db, User, Student, Subject, Attendance, Marks,
                       Prediction, Recommendation, ActivityLog)
@@ -43,13 +44,28 @@ REAL_STUDENT = {
 }
 
 
+def _seed_password(env_name, email):
+    """Password from env, else a random one printed once to the server log.
+
+    Never fall back to a known default: this code is public, so a hardcoded
+    seed password would be a known admin login after any DB reset.
+    """
+    pw = os.getenv(env_name)
+    if pw:
+        return pw
+    pw = secrets.token_urlsafe(12)
+    print(f"[seed] {env_name} not set — generated password for {email}: {pw}",
+          flush=True)
+    return pw
+
+
 def seed_if_empty(app):
     if User.query.first():
         return
     admin = User(name="System Admin", email="admin@ssit.edu.in", role="admin")
-    admin.set_password(os.getenv("ADMIN_PASSWORD", "Admin@123"))
+    admin.set_password(_seed_password("ADMIN_PASSWORD", admin.email))
     teacher = User(name="Faculty", email="teacher@ssit.edu.in", role="teacher")
-    teacher.set_password(os.getenv("TEACHER_PASSWORD", "Teacher@123"))
+    teacher.set_password(_seed_password("TEACHER_PASSWORD", teacher.email))
     db.session.add_all([admin, teacher])
 
     for code, name, _faculty in SUBJECTS:
@@ -69,7 +85,7 @@ def seed_if_empty(app):
 
     stu_user = User(name=s.full_name, email="student@ssit.edu.in",
                     role="student", student_id=s.id)
-    stu_user.set_password(os.getenv("STUDENT_PASSWORD", "Student@123"))
+    stu_user.set_password(_seed_password("STUDENT_PASSWORD", stu_user.email))
     db.session.add(stu_user)
 
     # Per-subject rows allocated from the reported averages (see module docstring):

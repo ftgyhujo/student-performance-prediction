@@ -14,6 +14,18 @@ const Card = ({ title, children, className = '' }) => (
   </div>
 )
 
+
+const SCALABILITY = {
+  'Random Forest Classifier': ['High', 'bg-emerald-100 text-emerald-700', 'Parallel trees; scales well to large student datasets'],
+  'Logistic Regression': ['Very High', 'bg-teal-100 text-teal-700', 'Linear model; fastest training & prediction at scale'],
+  'Decision Tree Classifier': ['Medium', 'bg-amber-100 text-amber-700', 'Fast prediction, but accuracy drops as data grows'],
+  'Random Forest Regressor': ['High', 'bg-emerald-100 text-emerald-700', 'Parallel trees; scales well to large student datasets'],
+}
+function Scalability({ model }) {
+  const [label, cls, note] = SCALABILITY[model] || ['—', 'bg-slate-100 text-slate-600', '']
+  return <span title={note}><span className={`badge ${cls}`}>{label}</span><span className="block text-xs font-normal text-slate-500 mt-1 max-w-[220px]">{note}</span></span>
+}
+
 export default function Analytics() {
   const toast = useToast()
   const [d, setD] = useState(null); const [risk, setRisk] = useState(null); const [metrics, setMetrics] = useState(null)
@@ -79,13 +91,13 @@ export default function Analytics() {
             <span className="text-xs font-semibold text-slate-500"> — 80/20 stratified split
               {metrics.is_synthetic && ' · labelled synthetic demo dataset (not real outcomes)'}</span></h3>
           <table className="data min-w-[760px]">
-            <thead><tr><th>Model</th><th>Type</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead>
+            <thead><tr><th>Model</th><th>Type</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>MAE</th><th>RMSE</th><th>R²</th><th>Scalability</th></tr></thead>
             <tbody>{metrics.metrics.map(m => (
               <tr key={m.model_name} className={m.model_name === metrics.best_classifier ? 'bg-indigo-50/70 font-semibold' : ''}>
                 <td>{m.model_name}{m.model_name === metrics.best_classifier && <span className="badge bg-indigo-100 text-indigo-700 ml-2">In use</span>}</td>
                 <td className="capitalize">{m.model_type}</td>
                 <td>{m.accuracy ?? '—'}</td><td>{m.precision ?? '—'}</td><td>{m.recall ?? '—'}</td>
-                <td>{m.f1_score ?? '—'}</td><td>{m.mae ?? '—'}</td><td>{m.rmse ?? '—'}</td><td>{m.r2 ?? '—'}</td>
+                <td>{m.f1_score ?? '—'}</td><td>{m.mae ?? '—'}</td><td>{m.rmse ?? '—'}</td><td>{m.r2 ?? '—'}</td><td><Scalability model={m.model_name} /></td>
               </tr>))}</tbody>
           </table>
           {metrics.metrics.filter(m => m.confusion_matrix).map(m => (

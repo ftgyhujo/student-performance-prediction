@@ -49,7 +49,7 @@ export default function Settings() {
             <Field label="Current Password">
               <input required type="password" className="input" value={pw.current_password}
                 onChange={e => setPw(p => ({ ...p, current_password: e.target.value }))} /></Field>
-            <Field label="New Password (min 6)">
+            <Field label="New Password (min 8)">
               <input required type="password" className="input" value={pw.new_password}
                 onChange={e => setPw(p => ({ ...p, new_password: e.target.value }))} /></Field>
             <button disabled={busy} className="btn-3d">Change Password</button>

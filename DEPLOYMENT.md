@@ -35,7 +35,7 @@ git push -u origin main
    |---|---|
    | `DATABASE_URL` | Aiven URI from Step 1 |
    | `JWT_SECRET_KEY` | long random string (32+ chars) |
-   | `ADMIN_PASSWORD` | your own admin password (not `Admin@123`) |
+   | `ADMIN_PASSWORD` | your own strong admin password (if unset, a random one is generated and printed once in the server log) |
    | `CORS_ORIGINS` | fill after Step 3, e.g. `https://your-app.vercel.app` |
    | `SEED_DEMO` | `1` for demo data, `0` for a clean production DB |
 3. Deploy → open `https://<your-api>.onrender.com/api/health`
